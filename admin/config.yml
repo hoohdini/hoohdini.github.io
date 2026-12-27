@@ -5,6 +5,8 @@ backend:
   name: github
   repo: hoohdini/hoohdini.github.io
   branch: main
+  # OAuth 서버가 없어 동작하지 않는 'GitHub으로 로그인' 버튼은 숨기고 토큰 로그인만 남김
+  auth_methods: [token]
   commit_messages:
     create: "글 추가: {{slug}}"
     update: "글 수정: {{slug}}"
@@ -23,6 +25,13 @@ output:
 media_folder: assets/img/posts
 public_folder: /assets/img/posts
 
+# 올리는 이미지를 자동으로 가볍게 변환 (긴 화면 캡처도 그대로 붙여넣으면 됨)
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 1600 }
+
 collections:
   - name: posts
     label: 글
@@ -37,6 +46,8 @@ collections:
       - { label: 논문 리뷰, field: categories, pattern: 논문 리뷰 }
       - { label: 프로젝트, field: categories, pattern: 프로젝트 }
       - { label: 학습 노트, field: categories, pattern: 학습 노트 }
+      - { label: Ops 스터디, field: categories, pattern: Ops 스터디 }
+      - { label: 비공개 글, field: published, pattern: false }
     fields:
       - { name: title, label: 제목, widget: string }
       - name: date
@@ -68,6 +79,7 @@ collections:
             - { label: "② 논문 리뷰 › 개인", value: 개인 }
             - { label: "② 학습 노트 › DSL 세션", value: DSL 세션 }
             - { label: "② 학습 노트 › 딥러닝", value: 딥러닝 }
+            - { label: "② 논문 리뷰·학습 노트 › Ops 스터디", value: Ops 스터디 }
       - name: tags
         label: 태그
         widget: list

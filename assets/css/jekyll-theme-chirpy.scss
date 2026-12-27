@@ -9,14 +9,42 @@
 ';
 
 /* append your custom style below */
-:root {
-  /* 사이드바 배경색 변경 예시 */
-  --sidebar-bg: #212529; 
-  /* 강조 색상(링크 등) 변경 예시 */
-  --link-color: #007bff;
+
+/* 한글 본문용 글꼴. 쓰인 글자만 나눠 받는 dynamic subset */
+@import url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+$font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+#sidebar .site-title,
+#sidebar .site-subtitle {
+  font-family: $font;
 }
 
-/* 포스트 제목 글자 크기를 키우고 싶다면 */
-h1 {
-  font-weight: 800;
+/* 단어 중간에서 줄이 끊기지 않게 */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+#sidebar .site-subtitle {
+  font-style: normal !important; /* 테마의 이탤릭 유틸리티 클래스를 덮어씀 */
+}
+
+main h1,
+main h2,
+main h3,
+main h4 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.content > p,
+.content li {
+  line-height: 1.8;
 }
